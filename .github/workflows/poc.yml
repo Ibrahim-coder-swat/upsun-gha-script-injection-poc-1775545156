@@ -1,0 +1,13 @@
+name: PoC Trigger
+on:
+  pull_request:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Use vulnerable action'
+        uses: platformsh/gha-retrieve-psh-prenv-url@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          timeout: 5
+          delay-in-seconds: 1
